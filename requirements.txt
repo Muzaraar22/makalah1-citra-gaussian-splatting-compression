@@ -1,0 +1,7 @@
+# PyTorch install terpisah (versi CUDA): https://pytorch.org/get-started/locally/
+numpy
+pillow
+scipy
+scikit-image
+matplotlib
+pandas
