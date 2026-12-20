@@ -12,7 +12,7 @@ namaFile = files(1).name;   % ganti ke nama citra yang mau dicek
 img = imread(fullfile(folder, namaFile));
 
 ambang.gelap = 60; ambang.rentangRendah = 100; ambang.stdTinggi = 70;
-ambang.entropiRendah = 6.5; ambang.gradienRendah = 0.10;
+ambang.gradienRendah = 0.10;
 ambang.entropiTinggi = 7.3; ambang.gradienTinggi = 0.30;
 
 f = hitungFitur(img);
@@ -42,4 +42,6 @@ title(sprintf('Histogram | mean %.1f, std %.1f, rentang %d, entropi %.2f', ...
 
 subplot(1, 3, 3);
 imshow(imgradient(im2double(gray), 'sobel'), []);
-title(sprintf('Magnitudo gradien Sobel | rata-rata %.3f', f.gradien));
+title({sprintf('Magnitudo gradien Sobel | rata-rata %.3f', f.gradien), ...
+    sprintf('pembanding (kontras dinormalisasi): gradien %.3f, entropi %.2f', ...
+    f.gradienNorm, f.entropiNorm)});

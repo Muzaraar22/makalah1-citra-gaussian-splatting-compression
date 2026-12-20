@@ -20,8 +20,10 @@ function [tonal, spasial] = klasifikasiCitra(fitur, ambang)
         tonal = 'normal';
     end
 
-    % sumbu spasial (entropi DAN gradien harus sama-sama setuju)
-    if fitur.entropi < ambang.entropiRendah && fitur.gradien < ambang.gradienRendah
+    % sumbu spasial: sewarna cukup dari gradien (entropi histogram mengukur sebaran tonal,
+    % bukan kerataan; langit polos bergradasi gradiennya kecil tapi entropinya tinggi),
+    % bervariasi butuh entropi DAN gradien sama-sama tinggi
+    if fitur.gradien < ambang.gradienRendah
         spasial = 'sewarna';
     elseif fitur.entropi > ambang.entropiTinggi && fitur.gradien > ambang.gradienTinggi
         spasial = 'bervariasi';

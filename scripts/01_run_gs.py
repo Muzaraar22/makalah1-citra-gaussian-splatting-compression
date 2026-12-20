@@ -12,6 +12,7 @@ Ringkasan semua run: results/gs_results.csv (bisa dilanjut kalau terputus).
 Pakai:
     python scripts/01_run_gs.py --smoke          # cek cepat: 1 citra, N=100, 200 iterasi
     python scripts/01_run_gs.py                  # semua citra, N = 250 500 1000 2000
+    python scripts/01_run_gs.py --subset         # hanya citra di results/subset.csv
     python scripts/01_run_gs.py --n 500 --only kodak_kodim23
 """
 import argparse
@@ -39,9 +40,18 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--smoke", action="store_true", help="tes cepat pipeline")
     ap.add_argument("--redo", action="store_true", help="ulang walau hasil sudah ada")
+    ap.add_argument("--subset", action="store_true",
+                    help="hanya citra di results/subset.csv (buat dulu pakai 00b_pilih_subset.py)")
     args = ap.parse_args()
 
     paths = list_processed()
+    if args.subset:
+        sub_csv = RES_DIR / "subset.csv"
+        if not sub_csv.exists():
+            print("results/subset.csv belum ada. Jalankan dulu scripts/00b_pilih_subset.py")
+            return
+        pilih = set(pd.read_csv(sub_csv)["image"])
+        paths = [p for p in paths if p.stem in pilih]
     if args.only:
         paths = [p for p in paths if p.stem == args.only]
     if args.smoke:

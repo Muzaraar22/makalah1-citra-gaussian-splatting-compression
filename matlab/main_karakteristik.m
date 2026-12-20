@@ -12,8 +12,7 @@ outFile = fullfile(root, 'results', 'karakteristik.csv');
 ambang.gelap         = 60;    % rata-rata < ini -> gelap
 ambang.rentangRendah = 100;   % rentang p5-p95 < ini -> kontras rendah
 ambang.stdTinggi     = 70;    % std > ini -> kontras tinggi
-ambang.entropiRendah = 6.5;   % sewarna: entropi < ini DAN gradien < gradienRendah
-ambang.gradienRendah = 0.10;
+ambang.gradienRendah = 0.10;  % sewarna: gradien < ini (gradien saja)
 ambang.entropiTinggi = 7.3;   % bervariasi: entropi > ini DAN gradien > gradienTinggi
 ambang.gradienTinggi = 0.30;
 
@@ -26,6 +25,7 @@ end
 nama = cell(n, 1); tonal = cell(n, 1); spasial = cell(n, 1);
 rataRata = zeros(n, 1); stdDev = zeros(n, 1); rentang = zeros(n, 1);
 entropi = zeros(n, 1); gradien = zeros(n, 1);
+entropiNorm = zeros(n, 1); gradienNorm = zeros(n, 1);
 
 for i = 1:n
     img = imread(fullfile(folder, files(i).name));
@@ -37,11 +37,14 @@ for i = 1:n
     rentang(i)  = f.rentang;
     entropi(i)  = f.entropi;
     gradien(i)  = f.gradien;
+    entropiNorm(i) = f.entropiNorm;
+    gradienNorm(i) = f.gradienNorm;
 end
 
-T = table(nama, rataRata, stdDev, rentang, entropi, gradien, tonal, spasial, ...
+T = table(nama, rataRata, stdDev, rentang, entropi, gradien, entropiNorm, gradienNorm, ...
+    tonal, spasial, ...
     'VariableNames', {'image', 'rataRata', 'stdDev', 'rentang', 'entropi', ...
-                      'gradien', 'tonal', 'spasial'});
+                      'gradien', 'entropiNorm', 'gradienNorm', 'tonal', 'spasial'});
 if ~exist(fullfile(root, 'results'), 'dir'), mkdir(fullfile(root, 'results')); end
 writetable(T, outFile);
 disp(T);
@@ -64,7 +67,6 @@ for k = 1:numel(kat)
     m = strcmp(spasial, kat{k});
     scatter(entropi(m), gradien(m), 40, warna(k, :), 'filled', 'DisplayName', kat{k});
 end
-xline(ambang.entropiRendah, '--b', 'HandleVisibility', 'off');
 xline(ambang.entropiTinggi, '--r', 'HandleVisibility', 'off');
 yline(ambang.gradienRendah, '--b', 'HandleVisibility', 'off');
 yline(ambang.gradienTinggi, '--r', 'HandleVisibility', 'off');

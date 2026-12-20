@@ -3,7 +3,14 @@ __pycache__/
 data/raw/*
 data/processed/*
 results/*
+data/unduhan/
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !results/.gitkeep
 *.asv
+makalah/*.aux
+makalah/*.log
+makalah/*.out
+makalah/*.synctex.gz
+makalah/*.fls
+makalah/*.fdb_latexmk
